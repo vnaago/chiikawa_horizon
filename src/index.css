@@ -1,0 +1,10 @@
+@import url("https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&family=Nunito:wght@400;500;600;650;700;750;800;850;900&display=swap");
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Nunito", sans-serif;
+}
+
+@layer base {
+    
+}
