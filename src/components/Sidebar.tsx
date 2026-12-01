@@ -7,7 +7,7 @@ type SidebarProps = {
   menuOpen: boolean;
   profile: Profile | null;
   onNavigate: (page: Page) => void;
-  onOpenBreak: () => void;
+  onOpenBreak?: () => void;
   onOpenProfileOrLogin: () => void;
 };
 
@@ -16,7 +16,6 @@ export function Sidebar({
   menuOpen,
   profile,
   onNavigate,
-  onOpenBreak,
   onOpenProfileOrLogin,
 }: SidebarProps) {
   return (
@@ -24,7 +23,6 @@ export function Sidebar({
       <button className="brand-button" onClick={() => onNavigate("home")} aria-label="Tumbuh beranda">
         <Brand />
       </button>
-      <p className="brand-caption">Setiap langkah begitu berarti.</p>
 
       <div className="nav-caption">RUANG TUMBUH</div>
       <nav aria-label="Navigasi utama">
@@ -59,36 +57,16 @@ export function Sidebar({
         </button>
       </nav>
 
-      <div className="sidebar-bottom">
-        <div className="gentle-card">
-          <span className="gentle-leaf">
-            <Icon name="sprout" size={28} />
-          </span>
-          <strong>Tidak perlu terburu-buru.</strong>
-          <p>
-            Tumbuh itu perjalanan,
-            <br />
-            bukan perlombaan.
-          </p>
-          <button onClick={onOpenBreak}>
-            Ambil jeda sejenak
-            <Icon name="arrow" size={15} />
-          </button>
-        </div>
-
-        <button className="sidebar-profile" onClick={onOpenProfileOrLogin}>
-          <span className="avatar parent-avatar">
-            <Icon name="user" size={20} />
-          </span>
-          <span>
-            <strong>{profile?.parent || "Ruang Orang Tua"}</strong>
-            <small>{profile ? "Kelola profil keluarga" : "Masuk atau mulai demo"}</small>
-          </span>
-          <Icon name="chevron" size={16} />
-        </button>
-      </div>
-
-      <span className="sidebar-version">Dibuat dengan hati, untuk setiap anak.</span>
+      <button className="sidebar-profile" onClick={onOpenProfileOrLogin}>
+        <span className="avatar parent-avatar">
+          <Icon name="user" size={20} />
+        </span>
+        <span>
+          <strong>{profile?.parent || "Ruang Orang Tua"}</strong>
+          <small>{profile ? "Kelola profil keluarga" : "Masuk atau mulai demo"}</small>
+        </span>
+        <Icon name="chevron" size={16} />
+      </button>
     </aside>
   );
 }
