@@ -69,23 +69,14 @@ export function HomePage({
                 <br />
                 <span>Kesempatannya sama.</span>
               </h2>
-              <p>
-                Belajar, bermain, dan merayakan setiap kemajuan.
-                <br className="desktop-break" /> Tanpa terburu-buru, tanpa membandingkan.
-              </p>
               <button className="primary-button" onClick={() => onStartLearning()}>
                 Mulai petualangan belajar
                 <Icon name="arrow" size={18} />
               </button>
-              <span className="hero-footnote">
-                <Icon name="heart" size={14} />
-                Dirancang dengan empati, untuk setiap keunikan.
-              </span>
             </div>
             <div className="hero-art">
-              <span className="art-circle" />
+              <div className="art-circle" />
               <Mascot />
-              <span className="mascot-note">Aku Timo, teman belajarmu!</span>
             </div>
           </section>
 
