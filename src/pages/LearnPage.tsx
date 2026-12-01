@@ -155,7 +155,6 @@ export function LearnPage({
                   ? "Satu langkah hebat hari ini!"
                   : `Ayo mengenal ${currentTopic.title.toLowerCase()}.`}
           </h1>
-          <p>Tidak ada batas waktu. Kita belajar satu per satu, bersama.</p>
         </div>
         <button className="outline-button" onClick={onOpenBreak}>
           <Icon name="leaf" size={17} />
