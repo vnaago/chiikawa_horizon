@@ -55,6 +55,9 @@
 
 .app.lexend {
   font-family: "Lexend", sans-serif;
+  letter-spacing: 0.04em;
+  word-spacing: 0.12em;
+  line-height: 1.7;
 }
 
 html:has(.app.large-text) {
@@ -516,6 +519,7 @@ h1 {
   line-height: 1.32;
   font-weight: 800;
   color: #3f5c40;
+  margin-bottom: 22px;
 }
 .hero h2 span {
   color: #6c8660;
@@ -536,28 +540,29 @@ h1 {
 }
 .hero-art {
   position: absolute;
-  right: -6px;
-  bottom: 6px;
+  right: 12px;
+  top: 0;
+  bottom: 0;
   width: 40%;
-  height: 100%;
   display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
+  justify-content: center;
   align-items: center;
 }
 .mascot {
   width: 100%;
-  max-width: 310px;
+  max-width: 280px;
   position: relative;
   z-index: 1;
 }
 .art-circle {
   position: absolute;
-  width: 210px;
-  height: 210px;
+  width: 220px;
+  height: 220px;
   border-radius: 50%;
   background: #dce5cc85;
-  top: 30px;
+  top: 52%;
+  left: 50%;
+  transform: translate(-50%, -50%);
 }
 .mascot-note {
   margin-top: -6px;
@@ -685,6 +690,11 @@ h1 {
   gap: 14px;
   margin-top: 16px;
 }
+
+.all-topics {
+  margin-bottom: 32px;
+}
+
 .topic-card {
   border: 1px solid var(--line);
   border-radius: 14px;
@@ -2029,7 +2039,6 @@ label > input, label > select, label > textarea {
   transition: none !important;
   scroll-behavior: auto !important;
 }
-
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation: none !important;
@@ -2083,10 +2092,11 @@ label > input, label > select, label > textarea {
   .hero-copy {
     width: 100%;
   }
-  .hero-art {
-    position: static;
+ .hero-art {
+    position: relative;
+    right: auto;
     width: 100%;
-    margin-top: 14px;
+    margin-top: 16px;
   }
   .stats-row, .evaluation-stats, .level-options, .parent-feature {
     grid-template-columns: 1fr;
