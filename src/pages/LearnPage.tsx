@@ -1,8 +1,8 @@
-import {useEffect} from "react";
+import { useEffect } from "react";
 import { Icon, TopicArt } from "../components/Icons";
 import { ModeCard, SectionTitle } from "../components/SharedUI";
 import { fruitPhotos, modes, topics } from "../data/content";
-import type { Page, Preferences, Profile } from "../types";
+import type { Preferences, Profile } from "../types";
 
 type LearnPageProps = {
   profile: Profile | null;
@@ -91,14 +91,33 @@ export function LearnPage({
           : level === 2
             ? `Cocokkan dengan ${labels[target].toLowerCase()}.`
             : `Pilih ${labels[target].toLowerCase()}.`;
-      useEffect(() => {
-        if (learning === "activity" && mode === "auditori" && prefs.sound) {
-          onSpeak(instruction);
-        }
-      }, [learning, mode, question, prefs.sound]);
+
+  useEffect(() => {
+    if (learning === "activity" && mode === "auditori" && prefs.sound) {
+      onSpeak(instruction);
+    }
+  }, [learning, mode, question, prefs.sound]);
 
   function renderChoice(i: number) {
     if (topic === "buah") return <img src={fruitPhotos[i].image} alt={labels[i]} />;
+
+    if (topic === "rutinitas") {
+      const routineImages = [
+        "./images/rutinitas-basahi.png",
+        "./images/rutinitas-sabun.png",
+        "./images/rutinitas-keringkan.png",
+      ];
+      return <img src={routineImages[i]} alt={labels[i]} />;
+    }
+
+    if (topic === "hewan") {
+      const animalImages = [
+        "./images/hewan-kucing.png",
+        "./images/hewan-anjing.png",
+        "./images/hewan-burung.png",
+      ];
+      return <img src={animalImages[i]} alt={labels[i]} />;
+    }
 
     if (topic === "angka") {
       return (
@@ -112,32 +131,19 @@ export function LearnPage({
 
     if (topic === "warna") return <div className={`learning-shape shape-${i}`} />;
 
-    if (topic === "emosi") {
-      return (
-        <svg className="face-art" viewBox="0 0 100 100" aria-label={labels[i]}>
-          <circle cx="50" cy="50" r="42" fill={["#F0DFAD", "#CEDDEA", "#D6E5D4"][i]} />
-          <circle cx="35" cy="43" r="3" fill="#596154" />
-          <circle cx="65" cy="43" r="3" fill="#596154" />
-          <path
-            d={["M30 59q20 25 40 0", "M33 71q17-20 34 0", "M35 65q15 8 30 0"][i]}
-            stroke="#596154"
-            strokeWidth="3"
-            fill="none"
-            strokeLinecap="round"
-          />
-        </svg>
-      );
-    }
-
     return (
-      <div className={`choice-icon ${["blue", "green", "peach"][i]}`}>
-        <Icon
-          name={
-            topic === "rutinitas" ? ["cloud", "shapes", "hand"][i] : ["smile", "heart", "leaf"][i]
-          }
-          size={68}
+      <svg className="face-art" viewBox="0 0 100 100" aria-label={labels[i]}>
+        <circle cx="50" cy="50" r="42" fill={["#F0DFAD", "#CEDDEA", "#D6E5D4"][i]} />
+        <circle cx="35" cy="43" r="3" fill="#596154" />
+        <circle cx="65" cy="43" r="3" fill="#596154" />
+        <path
+          d={["M30 59q20 25 40 0", "M33 71q17-20 34 0", "M35 65q15 8 30 0"][i]}
+          stroke="#596154"
+          strokeWidth="3"
+          fill="none"
+          strokeLinecap="round"
         />
-      </div>
+      </svg>
     );
   }
 
@@ -155,6 +161,7 @@ export function LearnPage({
                   ? "Satu langkah hebat hari ini!"
                   : `Ayo mengenal ${currentTopic.title.toLowerCase()}.`}
           </h1>
+          <p>Tidak ada batas waktu. Kita belajar satu per satu, bersama.</p>
         </div>
         <button className="outline-button" onClick={onOpenBreak}>
           <Icon name="leaf" size={17} />
