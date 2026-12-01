@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <title>Konversi Shapes ke PNG - tumbuh.</title>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@800&display=swap" rel="stylesheet" />
+  <style>
+    body { font-family: sans-serif; padding: 24px; background: #f6f7f4; color: #364035; }
+    .grid { display: flex; gap: 16px; flex-wrap: wrap; margin: 20px 0; }
+    .card { background: white; padding: 16px; border-radius: 12px; border: 1px solid #dce2d8; text-align: center; }
+    canvas { display: block; margin: 0 auto 10px; background: repeating-conic-gradient(#eee 0% 25%, transparent 0% 50%) 50% / 16px 16px; }
+    button { background: #6e8d6b; color: white; border: none; padding: 10px 18px; border-radius: 8px; font-weight: bold; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <h2>Generator PNG Otomatis (100% Sesuai Shapes Asli)</h2>
+  <p>Klik tombol di bawah, lalu simpan keempat file ke folder <b>public/images/</b>:</p>
+  <button onclick="downloadAll()">Download Semua (4 File PNG)</button>
+  <div class="grid" id="preview"></div>
+
+  <script>
+    const items = [
+      {
+        name: "mascot.png",
+        w: 380,
+        h: 320,
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" width="760" height="640" viewBox="0 0 380 320" fill="none">
+          <ellipse cx="205" cy="286" rx="133" ry="16" fill="#CBD8BF" opacity=".4" />
+          <path d="M304 278c-2-44 20-61 25-68-3 36-12 52-25 68Z" fill="#91A989" />
+          <path d="M305 279c-14-30-31-33-40-35 7 26 23 32 40 35Z" fill="#ADC29B" />
+          <path d="M57 271c1-27-7-44-15-54-6 29 4 42 15 54Z" fill="#ADC29B" />
+          <path d="M57 270c4-28 18-31 25-34-1 21-14 32-25 34Z" fill="#91A989" />
+          <path d="M103 81c-15-40 9-66 31-48 12 10 16 27 15 43m75 0c4-44 31-58 44-34 7 13-2 35-11 46" fill="#D6B79A" />
+          <path d="M112 75c-7-25 4-38 14-30 7 6 10 19 10 30m102 2c4-27 15-38 20-26 4 8-3 21-8 28" fill="#EACBB5" />
+          <path d="M106 184c-26 29-25 80-4 93 23 16 43 2 60-4h70c26 16 53 17 64-3 11-20-4-67-29-86Z" fill="#D1B291" />
+          <ellipse cx="184" cy="131" rx="93" ry="76" fill="#DFC3A3" />
+          <path d="M94 133c10-21 30-27 48-22 15-24 56-25 76-2 26-7 53 4 58 26 4 41-40 70-91 70-53 0-91-31-91-72Z" fill="#EBD5BA" />
+          <ellipse cx="141" cy="138" rx="5" ry="7" fill="#52594D" />
+          <ellipse cx="228" cy="138" rx="5" ry="7" fill="#52594D" />
+          <ellipse cx="125" cy="158" rx="13" ry="8" fill="#DDAF99" opacity=".65" />
+          <ellipse cx="243" cy="158" rx="13" ry="8" fill="#DDAF99" opacity=".65" />
+          <path d="M176 151q9-7 17 0-8 13-17 0Z" fill="#71715F" />
+          <path d="M185 158v5m-12-1q12 14 24 0" stroke="#71715F" stroke-width="3" stroke-linecap="round" />
+          <path d="M139 207c-3 20-1 38 10 49 24 11 54 10 72-3 11-18 12-31 8-46" fill="#EBD5BA" />
+          <path d="m125 210 62 16 66-19-6 67-60 18-59-17Z" fill="#6E8D6B" />
+          <path d="m187 226 60-17-5 60-55 17Z" fill="#819D79" />
+          <path d="M187 227v59" stroke="#567952" stroke-width="2" />
+          <path d="m143 231 25 7m-24 2 20 6m39-8 26-8m-26 18 20-6" stroke="#C7D5BB" stroke-width="2.5" stroke-linecap="round" />
+          <ellipse cx="124" cy="230" rx="15" ry="24" transform="rotate(-25 124 230)" fill="#DFC3A3" />
+          <ellipse cx="250" cy="228" rx="15" ry="24" transform="rotate(22 250 228)" fill="#DFC3A3" />
+          <path d="M183 61c-16-14-19-27-13-33 17 0 25 14 13 33Z" fill="#88A67C" />
+          <path d="M183 61c-1-23 11-37 27-35 0 19-9 30-27 35Z" fill="#6C9165" />
+          <path d="m304 89 3 9 9 3-9 3-3 9-3-9-9-3 9-3Z" fill="#B0B78B" />
+          <path d="m67 143 2 7 7 2-7 2-2 7-2-7-7-2 7-2Z" fill="#B0B78B" />
+          <path d="M293 168q11-13 19-5m-249-60q8-11 15-5" stroke="#A8B498" stroke-width="2.5" stroke-linecap="round" />
+        </svg>`
+      },
+      {
+        name: "topic-buah.png",
+        w: 180,
+        h: 100,
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="0 0 180 100" fill="none">
+          <path d="M61 38c-34-21-52 36-25 53 11 8 18-3 25-2 10 0 17 9 27-1 25-24 4-69-27-50Z" fill="#CB7D65" />
+          <path d="M61 39q-2-23 15-28" fill="none" stroke="#7E865C" stroke-width="5" />
+          <path d="M65 25c9-17 28-10 27-11-3 15-18 15-27 11Z" fill="#8FAD77" />
+          <path d="m112 45 41-11-22 54c-4 10-13 11-14 0Z" fill="#E4AB68" />
+          <path d="m139 38 2-20m5 18 11-16m-22 22-8-19" stroke="#8CA377" stroke-width="7" stroke-linecap="round" />
+          <path d="m127 58 8 2m-11 12 7 2" stroke="#CE8F50" stroke-width="3" />
+        </svg>`
+      },
+      {
+        name: "topic-angka.png",
+        w: 180,
+        h: 100,
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="0 0 180 100" fill="none">
+          <rect x="25" y="37" width="49" height="49" rx="10" fill="#A3B9CC" transform="rotate(-8 25 37)" />
+          <rect x="72" y="15" width="49" height="49" rx="10" fill="#D8B985" transform="rotate(7 72 15)" />
+          <rect x="107" y="49" width="49" height="49" rx="10" fill="#92AE97" transform="rotate(-5 107 49)" />
+        </svg>`,
+        drawNumbers: true
+      },
+      {
+        name: "topic-warna.png",
+        w: 180,
+        h: 100,
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" width="360" height="200" viewBox="0 0 180 100" fill="none">
+          <circle cx="48" cy="58" r="29" fill="#DDB7A5" />
+          <rect x="78" y="10" width="48" height="48" rx="9" fill="#AFA5C5" transform="rotate(12 78 10)" />
+          <path d="m133 39 34 54H99Z" fill="#D6BF83" />
+        </svg>`
+      }
+    ];
+
+    const canvases = [];
+
+    async function renderAll() {
+      await document.fonts.ready;
+      const container = document.getElementById("preview");
+
+      for (const item of items) {
+        const card = document.createElement("div");
+        card.className = "card";
+
+        const canvas = document.createElement("canvas");
+        canvas.width = item.w * 2;
+        canvas.height = item.h * 2;
+        canvas.style.width = item.w + "px";
+        canvas.style.height = item.h + "px";
+
+        const ctx = canvas.getContext("2d");
+        const img = new Image();
+        const blob = new Blob([item.svg], { type: "image/svg+xml;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+
+        await new Promise((resolve) => {
+          img.onload = () => {
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            if (item.drawNumbers) {
+              ctx.fillStyle = "#FCFBF9";
+              ctx.font = "800 70px Nunito, sans-serif";
+              ctx.fillText("1", 42 * 2, 73 * 2);
+              ctx.fillText("2", 83 * 2, 53 * 2);
+              ctx.fillText("3", 120 * 2, 85 * 2);
+            }
+            URL.revokeObjectURL(url);
+            resolve();
+          };
+          img.src = url;
+        });
+
+        const label = document.createElement("div");
+        label.textContent = item.name;
+        card.appendChild(canvas);
+        card.appendChild(label);
+        container.appendChild(card);
+        canvases.push({ name: item.name, canvas });
+      }
+    }
+
+    function downloadAll() {
+      canvases.forEach(({ name, canvas }, idx) => {
+        setTimeout(() => {
+          const a = document.createElement("a");
+          a.download = name;
+          a.href = canvas.toDataURL("image/png");
+          a.click();
+        }, idx * 250);
+      });
+    }
+
+    renderAll();
+  </script>
+</body>
+</html>
